@@ -1,0 +1,37 @@
+version: '3'
+services:
+  authapp-api:
+    build:
+      context: ./AuthApp.Api
+      dockerfile: Dockerfile
+    container_name: authapp-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Staging
+    ports:
+      - "7010:443"
+      - "7011:80"
+
+  authapp-web:
+    build:
+      context: ./ClientApp
+      dockerfile: Dockerfile
+    container_name: authapp-web
+    ports:
+      - "7012:443"
+      - "7013:80"
+    restart: unless-stopped
+
+  authapp-ui:
+    build:
+      context: ./AuthApp.UI
+      dockerfile: Dockerfile
+    container_name: authapp-ui
+    ports:
+      - "7014:443"
+      - "7015:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Staging
+    restart: unless-stopped
+
+

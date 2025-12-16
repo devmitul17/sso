@@ -1,0 +1,173 @@
+image: mcr.microsoft.com/dotnet/sdk:9.0
+
+stages:
+  - build
+  - test
+  - publish
+  - deploy
+  - release
+
+variables:
+  CI_ENVIRONMENT_SLUG: $CI_COMMIT_REF_NAME
+
+cache:
+  paths:
+    - ClientApp/node_modules/
+
+############################
+# .NET API
+############################
+
+build-api:
+  stage: build
+  script:
+    - dotnet build AuthApp.Api/AuthApp.Api.csproj
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_REF_NAME == "main" || $CI_COMMIT_REF_NAME == "on-going-dev"'
+      changes:
+        - AuthApp.Api/**/*
+
+test-api:
+  stage: test
+  needs: [build-api]
+  script:
+    - dotnet test AuthApp.Api/AuthApp.Api.csproj
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_REF_NAME == "main" || $CI_COMMIT_REF_NAME == "on-going-dev"'
+      changes:
+        - AuthApp.Api/**/*
+
+publish-api:
+  stage: publish
+  needs: [build-api, test-api]
+  artifacts:
+    paths:
+      - publish/
+    expire_in: 1 hour
+  script:
+    - dotnet publish -c Release -o $CI_PROJECT_DIR/publish/ AuthApp.Api/AuthApp.Api.csproj
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "on-going-dev" || $CI_COMMIT_REF_NAME == "main"'
+      changes:
+        - AuthApp.Api/**/*
+
+############################
+# .NET MVC UI
+############################
+
+build-ui:
+  stage: build
+  script:
+    - dotnet build AuthApp.UI/AuthApp.UI.csproj
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_REF_NAME == "main" || $CI_COMMIT_REF_NAME == "on-going-dev"'
+      changes:
+        - AuthApp.UI/**/*
+
+test-ui:
+  stage: test
+  needs: [build-ui]
+  script:
+    - dotnet test AuthApp.UI/AuthApp.UI.csproj
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_REF_NAME == "main" || $CI_COMMIT_REF_NAME == "on-going-dev"'
+      changes:
+        - AuthApp.UI/**/*
+
+publish-ui:
+  stage: publish
+  needs: [build-ui, test-ui]
+  artifacts:
+    paths:
+      - publish-ui/
+    expire_in: 1 hour
+  script:
+    - dotnet publish -c Release -o $CI_PROJECT_DIR/publish-ui/ AuthApp.UI/AuthApp.UI.csproj
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "on-going-dev" || $CI_COMMIT_REF_NAME == "main"'
+      changes:
+        - AuthApp.UI/**/*
+
+############################
+# ClientApp (Node/Vite)
+############################
+
+build-client:
+  image: node:latest
+  stage: build
+  script:
+    - cd ClientApp
+    - npm install
+    - |
+      if [[ "$CI_COMMIT_REF_NAME" == "main" ]]; then
+        npm run prod-build
+      else
+        npm run stage-build
+      fi
+  artifacts:
+    paths:
+      - ClientApp/dist
+    expire_in: 1 hour
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_REF_NAME == "main" || $CI_COMMIT_REF_NAME == "on-going-dev"'
+      changes:
+        - ClientApp/**/*
+
+############################
+# Deploy Jobs (Manual)
+############################
+
+deploy-api-staging:
+  when: manual
+  stage: deploy
+  image: ubuntu:latest
+  script:
+    - apt-get update -qq && apt-get install -y -qq lftp
+    - lftp -c "open $FTP_CONFIG;mirror -R --transfer-all publish $FTP_PATH_API;cd $FTP_PATH;ls -al; bye"
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "on-going-dev"'
+
+deploy-ui-staging:
+  when: manual
+  stage: deploy
+  image: ubuntu:latest
+  script:
+    - apt-get update -qq && apt-get install -y -qq lftp
+    - lftp -c "open $FTP_CONFIG;mirror -R --transfer-all publish-ui $FTP_PATH_UI;cd $FTP_PATH;ls -al; bye"
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "on-going-dev"'
+
+deploy-client-staging:
+  when: manual
+  stage: deploy
+  image: ubuntu:latest
+  script:
+    - apt-get update -qq && apt-get install -y -qq lftp
+    - lftp -c "open $FTP_CONFIG;mirror -R --transfer-all ClientApp/dist $FTP_PATH_WEB;cd $FTP_PATH;ls -al; bye"
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "on-going-dev"'
+
+############################
+# Release
+############################
+
+release-staging:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs:
+    - deploy-api-staging
+    - deploy-ui-staging
+    - deploy-client-staging
+  script:
+    - echo "Release tagging for pipeline $CI_PIPELINE_ID"
+  release:
+    tag_name: "STAGE_V1.1.$CI_PIPELINE_ID"
+    description: "$CI_COMMIT_MESSAGE"
+    ref: "$CI_COMMIT_SHA"
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "on-going-dev"'

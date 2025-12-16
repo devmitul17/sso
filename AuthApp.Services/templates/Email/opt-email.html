@@ -1,0 +1,49 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Invitation Email</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="font-family:Inter,Arial,sans-serif;font-size:18px;color:#1a202d;margin:0">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#fff;border:1px solid rgba(0,0,0,.1);max-width:600px;margin-left:auto;margin-right:auto">
+        <tr>
+            <td>
+                <div style="text-align:center; margin-bottom:20px;">
+                    <img src="cid:HeaderImage" alt="Email Banner" width="600" height="100" style="display:block;" />
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div style="text-align:center;margin-top:60px;padding:0 41px">
+                    <svg width="76" height="60" viewBox="0 0 76 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_18_2373)">
+                            <path d="M43.8791 26.4709L58.4838 41.2342L45.7893 54.0665C41.0416 58.8658 33.3545 58.8658 28.6068 54.0665L13.1954 38.4877H2.31836" stroke="#1A202D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M54.5149 9.57039L50.0176 5.02422C46.4846 1.4529 40.754 1.4529 37.2211 5.02422L25.9824 16.3849C22.9688 19.4313 22.9688 24.3618 25.9824 27.3988C28.9961 30.4452 33.8736 30.4452 36.878 27.3988L40.8375 23.3963L58.4836 41.2342H73.6818V9.57039H54.5149Z" stroke="#1A202D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M46.5124 17.6597L36.8779 27.3988" stroke="#1A202D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M2.31836 8.67053H10.4877C12.2588 8.67053 14.0021 8.16436 15.495 7.20826L19.9923 4.34933C22.8576 2.53086 26.5946 3.01829 28.9035 5.51165L32.6961 9.59851" stroke="#1A202D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M73.6817 41.2342H64.5572C60.6627 41.2342 56.935 42.7996 54.181 45.5741L45.7891 54.0572" stroke="#1A202D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_18_2373">
+                                <rect width="76" height="60" fill="white" />
+                            </clipPath>
+                        </defs>
+                    </svg>
+                    <h4 style="font-size:25px;font-weight:700;margin-top:35px">Two-Factor Authentication (2FA) Code!</h4>
+                    <div style="margin-top:20px; margin-bottom:40px; line-height:1.5;">
+                        <p style="color:#3c81f3;font-size:16px;font-weight:700">Dear {{Email}}, </p>
+                        <p>For security purposes, please use the following verification code to complete your sign-in:</p>
+                        <div style="margin-top:20px;margin-bottom:20px;background-color:#f5f5f5;border-radius:5px;padding:10px 10px">
+                            <div><p style="color:#979797;text-transform:uppercase;font-size:13px;font-weight:400">{{code}}</p></div>
+                        </div>
+                        <p>This code is valid for a limited time and should not be shared with anyone.</p>
+                        <p>If you did not initiate this request, please secure your account immediately.</p>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

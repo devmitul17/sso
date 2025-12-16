@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "react-quill-new/dist/quill.snow.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    @apply m-0 p-0 text-base;
+    font-family: "Inter", sans-serif;
+}
+                                   
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul {
+    @apply m-0 p-0;
+}
+a {
+    @apply no-underline;
+}
+li {
+    @apply list-none;
+}
+
+.img-responsive {
+    @apply h-auto max-w-full;
+}
+
+/* COMMON CSS */
+.content-wrapper {
+    @apply px-[100px] py-10;
+}
+.common-card {
+    @apply bg-white rounded-[5px] shadow-[0_5px_12px_3px_rgba(0,0,0,0.1)];
+}
+.search-input {
+    @apply relative;
+}
+.search-input .search-icon {
+    @apply absolute top-1/2 left-4 -translate-y-1/2;
+}
+.search-input input {
+    @apply border border-gray-500 rounded-medium pr-3 pl-10 py-2  min-h-[45px] text-gray-600 placeholder:text-gray-600;
+}
+.primary-btn {
+    @apply bg-primary-800 rounded-medium text-[15px] text-center text-white font-bold px-4 py-2 transition-all overflow-hidden relative 
+          before:content-[''] before:absolute before:top-0 before:right-0 before:bottom-0 before:left-0 
+          before:bg-primary-500 before:-translate-x-full hover:before:translate-x-0 
+          before:transition before:duration-500 before:ease-in-out before:z-[1];
+}
+.dark-btn {
+    @apply bg-[#464F61] rounded-medium text-[15px] text-center text-white font-bold px-4 py-2 transition-all overflow-hidden relative 
+          before:content-[''] before:absolute before:top-0 before:right-0 before:bottom-0 before:left-0 
+          before:bg-[#535f77] before:-translate-x-full hover:before:translate-x-0 
+          before:transition before:duration-500 before:ease-in-out before:z-[1];
+}
+.table-responsive {
+    @apply overflow-x-auto;
+}
+.sso-table th:last-child {
+    @apply w-[220px];
+}
+
+.dropdown-content {
+    @apply bg-white border border-[#CDCDCD] rounded-medium shadow-[0_4px_10px_0px_rgba(0,0,0,0.25)];
+}
+
+.menu-dropdown[aria-expanded="true"] .menu-dropdown-btn {
+    @apply bg-[#2B70E2];
+}
+
+.form-label {
+    @apply uppercase text-primary-500 font-bold text-[13px] block;
+}
+.form-input-group {
+    @apply flex flex-col gap-1.5 relative;
+}
+.form-input {
+    @apply bg-white border border-[#CDCDCD] text-black-500 py-3 px-6 w-full rounded-medium;
+}
+.form-input-icon {
+    @apply pr-12;
+}
+.error-msg {
+    @apply text-red-500 text-sm;
+}
+.input-icon {
+    @apply absolute right-6 top-1/2 -translate-y-1/2;
+}
+input,
+select,
+textarea {
+    @apply focus:outline-none focus:border-primary-500;
+}
+@keyframes bounce {
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+        opacity: 0.3;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-bounce1 {
+    animation: bounce 1.4s infinite ease-in-out;
+    animation-delay: -0.32s;
+}
+
+.animate-bounce2 {
+    animation: bounce 1.4s infinite ease-in-out;
+    animation-delay: -0.16s;
+}
+
+.animate-bounce3 {
+    animation: bounce 1.4s infinite ease-in-out;
+    animation-delay: 0s;
+}
+/* Apply to the entire document or a specific element */
+@supports (-moz-appearance: none) {
+    .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: #888 #f1f1f1;
+    }
+}
+
+/* WebKit-based browsers */
+.custom-scrollbar::-webkit-scrollbar {
+    @apply w-2 h-2;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    @apply rounded-lg bg-[#646464];
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-lg bg-[#494949];
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-[#555];
+}
+
+.quill {
+    @apply bg-white rounded-medium;
+}
+.quill .ql-toolbar {
+    @apply rounded-t-medium;
+}
+.quill .ql-container {
+    @apply rounded-b-medium;
+}
+
+.btn-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+.st0{opacity:0.2;fill:none;stroke:#000000;stroke-width:5.000000e-02;stroke-miterlimit:10;}
+     

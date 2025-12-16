@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Localize\**" />
+		<Compile Remove="Templates\InAppNotification\**" />
+		<Compile Remove="Templates\InApp\**" />
+		<Compile Remove="Templates\SlackPush\**" />
+		<Compile Remove="Templates\SMS\**" />
+		<Compile Remove="Templates\WebPush\**" />
+		<EmbeddedResource Remove="Localize\**" />
+		<EmbeddedResource Remove="Templates\InAppNotification\**" />
+		<EmbeddedResource Remove="Templates\InApp\**" />
+		<EmbeddedResource Remove="Templates\SlackPush\**" />
+		<EmbeddedResource Remove="Templates\SMS\**" />
+		<EmbeddedResource Remove="Templates\WebPush\**" />
+		<None Remove="Localize\**" />
+		<None Remove="Templates\InAppNotification\**" />
+		<None Remove="Templates\InApp\**" />
+		<None Remove="Templates\SlackPush\**" />
+		<None Remove="Templates\SMS\**" />
+		<None Remove="Templates\WebPush\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Templates\Email\**\*.html" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="Resources\email_header.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="Resources\email_header.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="15.0.1" />
+		<PackageReference Include="ClosedXML" Version="0.105.0" />
+		<PackageReference Include="CsvHelper" Version="33.1.0" />
+		<PackageReference Include="Enums.NET" Version="5.0.0" />
+		<PackageReference Include="Google.Apis" Version="1.70.0" />
+		<PackageReference Include="Google.Apis.Auth" Version="1.70.0" />
+		<PackageReference Include="Google.Apis.Calendar.v3" Version="1.69.0.3746" />
+		<PackageReference Include="Google.Apis.Core" Version="1.70.0" />
+		<PackageReference Include="HtmlAgilityPack" Version="1.12.2" />
+		<PackageReference Include="MailKit" Version="4.13.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.8" />
+		<PackageReference Include="Microsoft.Extensions.Options" Version="9.0.8" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="9.0.8" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.13.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\AuthApp.Core\AuthApp.Core.csproj" />
+		<ProjectReference Include="..\AuthApp.DBL\AuthApp.DBL.csproj" />
+		<ProjectReference Include="..\AuthApp.Resources\AuthApp.Resources.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Common\Builder\" />
+	</ItemGroup>
+
+</Project>

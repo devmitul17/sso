@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewData["Title"]</title>
+    <link rel="icon" type="image/x-icon" href="~/images/favicon.svg">
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" asp-href-include="css/main.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    @Html.Partial("_Header")
+    <div id="mainLoader" class="fixed inset-0 z-[9999] bg-white flex items-center justify-center">
+        <div class="flex space-x-2">
+            <div class="w-4 h-4 rounded-full bg-primary-800 animate-bounce1" style="background-color: #3C81F3;"></div>
+            <div class="w-4 h-4 rounded-full bg-primary-800 animate-bounce2" style="background-color: #3C81F3;"></div>
+            <div class="w-4 h-4 rounded-full bg-primary-800 animate-bounce3" style="background-color: #3C81F3;"></div>
+        </div>
+    </div>
+    <main class="min-h-[calc(100dvh-100px)] bg-no-repeat bg-center mt-[100px] flex items-center justify-center py-4 container-background">
+        @RenderBody()
+    </main>
+    @RenderSection("Scripts", required: false)
+    <script>
+        // Hide any element with ID "myMessage" after 10 seconds
+        setTimeout(function () {
+            var message = document.getElementById("responseMessage");
+            if (message) {
+                message.style.visibility = "hidden";
+            }
+        }, 10000);
+
+        window.addEventListener('load', function () {
+            const loader = document.getElementById('mainLoader');
+            if (loader) {
+                loader.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-500');
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>

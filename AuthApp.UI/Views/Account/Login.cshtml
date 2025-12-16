@@ -1,0 +1,93 @@
+﻿@using AuthApp.UI.Models
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="common-card">
+    <h2 class="card-title">Sign in</h2>
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { id = "submitForm" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ReturnUrl)
+
+        <div class="mb-6">
+            @Html.TextBoxFor(m => m.Username, new { @class = "input-field", placeholder = "Email Address" })
+            @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-red-500 text-sm" })
+        </div>
+
+        <div class="mb-6">
+            <div class="relative">
+                <div class="flex items-center">
+                    @Html.PasswordFor(m => m.Password, new { @class = "input-field", placeholder = "Password", id = "Password" })
+                    <!-- Icon container -->
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer" id="togglePassword">
+                        <!-- Eye Open (Visible Password) -->
+                        <svg id="eyeOpen" class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+
+                        <!-- Eye Closed (Hidden Password) -->
+                        <svg id="eyeClosed" class="w-6 h-6 text-gray-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.964 9.964 0 012.293-3.95m3.421-2.451A9.956 9.956 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.964 9.964 0 01-4.284 5.178M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-red-500 text-sm mt-1 block" })
+        </div>
+
+        <div class="mb-6 flex justify-center">
+            <a href="@Url.Action("RequestPasswordReset", "Account", new { returnUrl = Model.ReturnUrl })" class="forgot-pwd-link">
+                Forgot Password?
+            </a>
+        </div>
+        <div class="flex justify-end">
+            <button type="submit" id="submitBtn" class="primary-btn flex items-center justify-center gap-2 w-full disabled:opacity-50 disabled:cursor-not-allowed">
+                <span> Sign in</span>
+                <span class="btn-spinner hidden" id="btnSpinner"></span>
+            </button>
+        </div>
+        <div id="responseMessage" class="flex justify-center mt-4 text-sm">
+            <span class="text-red-500">@TempData["Message"]</span>
+        </div>
+    }
+</div>
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const passwordInput = document.getElementById("Password");
+            const toggle = document.getElementById("togglePassword");
+            const eyeOpen = document.getElementById("eyeOpen");
+            const eyeClosed = document.getElementById("eyeClosed");
+
+            if(toggle && passwordInput && eyeOpen && eyeClosed) {
+                toggle?.addEventListener("click", () => {
+                    const isPassword = (passwordInput.type === "password");
+                    passwordInput.type = (isPassword ? "text" : "password");
+                    eyeOpen?.classList.toggle("hidden", !isPassword);
+                    eyeClosed?.classList.toggle("hidden", isPassword);
+                });
+            }
+
+            const form = document.getElementById("submitForm");
+            const submitBtn = document.getElementById("submitBtn");
+            const spinner = document.getElementById("btnSpinner");
+
+            if (form && submitBtn && spinner) {
+                form.addEventListener("submit", function () {
+                    // Show loading state
+                    submitBtn.disabled = true;
+                    spinner.classList.remove("hidden");
+                });
+            }
+        });
+    </script>
+}

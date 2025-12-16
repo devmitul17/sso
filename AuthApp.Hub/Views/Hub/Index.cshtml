@@ -1,0 +1,56 @@
+﻿@using System.Security.Claims;
+@model AuthApp.Hub.Models.HubViewModel
+@{
+    ViewData["Title"] = "Hub";
+    Layout = "~/Views/Shared/_HubLayout.cshtml";
+}
+<div class="content-wrapper">
+    <div class="custom-container">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-10">
+            <div class="resource-banner">
+                <h5>Optimize Resources. Strengthen Oversight. Drive Decisions.</h5>
+                <p>Our professional suite of resource management solutions is designed to provide a unified platform for managing and optimizing fiscal, sustainment, and logistics resources. It helps organizations achieve greater operational efficiency, financial oversight, and data-driven decision-making by integrating critical functions into a single system. Primarily targeted to state, local, and federal government and military entities, but flexible enough to meet other demands. </p>
+            </div>
+            <div class="resource-site-wrapper">
+                @{
+                    var index = 0;
+                }
+                @foreach (var app in Model.AllApps.OrderBy(x => x.DisplayName))
+                {
+                    var isAdmin = User.FindFirst(ClaimTypes.Role)?.Value.ToLower() == "admin" || User.FindFirst(ClaimTypes.Role)?.Value.ToLower() == "superadmin";
+                    var displayName = app.DisplayName.ToLower();
+                    var hasAccess = Model.AssignedApps.Any(x => displayName.Contains(x?.ToLower()) == true);
+                    if (displayName.ToLower().Contains("star") || displayName.Contains("jlss"))
+                    {
+                        var blockClass = (index % 2 == 0) ? "resource-site-block-dark" : "resource-site-block-blue";
+                        index++;
+                        
+                        var uri = new Uri(app.RedirectUri);
+                        var baseUrl = uri.GetLeftPart(UriPartial.Authority) + "/";
+
+                        <div class="resource-site-block @blockClass @(isAdmin ? "" : (hasAccess ? "" : "disabled"))">
+                            <img src="~/images/logo-card.svg" class="img-fluid" />
+                            <div class="resource-site-block-content">
+                                <h5>@app.DisplayName</h5>
+                                <p>@app.Description</p>
+                                <a href="@baseUrl" class="get-started-link" target="_blank" style="@(isAdmin ? "" : (hasAccess ? "" : "hidden"))">
+                                    GET STARTED
+                                    <svg width="13" height="11" viewBox="0 0 13 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <g clip-path="url(#clip0_433_2)">
+                                            <path d="M12.935 5.79857C13.0162 5.61 13.0162 5.39 12.935 5.20142C12.8944 5.10714 12.8375 5.02071 12.7562 4.94214L7.88938 0.227853C7.5725 -0.0785755 7.06063 -0.0785755 6.74375 0.227853C6.42688 0.534282 6.42688 1.02928 6.74375 1.33571L10.2294 4.70642H0.8125C0.365625 4.70642 0 5.06 0 5.49214C0 5.92428 0.365625 6.27785 0.8125 6.27785H10.2294L6.74375 9.64857C6.42688 9.955 6.42688 10.45 6.74375 10.7564C6.90625 10.9136 7.10938 10.9843 7.32063 10.9843C7.53188 10.9843 7.735 10.9057 7.8975 10.7564L12.7725 6.04214C12.8456 5.97142 12.9106 5.885 12.9513 5.78285L12.935 5.79857Z" fill="#CDCDCD" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_433_2">
+                                                <rect width="13" height="11" fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
